@@ -79,6 +79,12 @@ param set-default SIM_GZ_EC_MAX4 1000
 param set-default MPC_THR_HOVER 0.60
 param set-default NAV_DLL_ACT 2
 
+# Return: fly home at 1.5 m (or the current height if higher) instead of climbing to 30 m,
+# get within 0.5 m, then hover 3 s to settle before descending. Keep the three together.
+param set-default RTL_RETURN_ALT 1.5
+param set-default NAV_ACC_RAD 0.5
+param set-default RTL_LAND_DELAY 3
+
 param set-default COM_DISARM_PRFLT -1
 
 # Real Starling 2 flies a 2S pack; keep the simulated battery identical (~8.4 V full).
