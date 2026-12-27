@@ -100,6 +100,8 @@ px4_add_romfs_files(
 
 	4080_gz_starling_v2
 	4082_gz_starling_v2_mocap
+	4083_gz_starling_v2_vio
+	4084_gz_starling_v2_gps_vio
 
 	8011_gz_omnicopter
 
