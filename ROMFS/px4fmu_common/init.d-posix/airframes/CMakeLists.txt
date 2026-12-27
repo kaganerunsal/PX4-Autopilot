@@ -98,6 +98,9 @@ px4_add_romfs_files(
 	6011_gazebo-classic_typhoon_h480
 	6011_gazebo-classic_typhoon_h480.post
 
+	4080_gz_starling_v2
+	4082_gz_starling_v2_mocap
+
 	8011_gz_omnicopter
 
 	10015_gazebo-classic_iris

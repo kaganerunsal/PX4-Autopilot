@@ -116,7 +116,7 @@ void GZMixingInterfaceESC::motorSpeedCallback(const gz::msgs::Actuators &actuato
 
 	for (int i = 0; i < limited_escs; i++) {
 		esc_status.esc[i].timestamp = hrt_absolute_time();
-		esc_status.esc[i].esc_rpm = actuators.velocity(i);
+		esc_status.esc[i].esc_rpm = static_cast<int32_t>(actuators.velocity(i) * 60. / (2. * M_PI));
 		esc_status.esc[i].esc_temperature = 50.f; // arbitrary, fixed ESC temperature
 		esc_status.esc_online_flags |= 1 << i;
 		esc_status.esc[i].actuator_function = (uint8_t)_mixing_output.outputFunction(i);

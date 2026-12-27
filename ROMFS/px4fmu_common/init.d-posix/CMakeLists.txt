@@ -42,5 +42,6 @@ px4_add_romfs_files(
 	px4-rc.sihsim
 	px4-rc.rotorpy
 	rc.replay
+	rc.starling_v2
 	rcS
 )

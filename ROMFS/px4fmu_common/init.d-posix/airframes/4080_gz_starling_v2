@@ -1,0 +1,33 @@
+#!/bin/sh
+#
+# @name Gazebo Starling2 (simulated GPS)
+#
+# @type Quadrotor
+#
+# As 4082, but with GPS, compass and barometer instead of external vision.
+
+. ${R}etc/init.d/rc.mc_defaults
+
+PX4_SIMULATOR=${PX4_SIMULATOR:=gz}
+PX4_GZ_WORLD=${PX4_GZ_WORLD:=jordils}
+PX4_SIM_MODEL=${PX4_SIM_MODEL:=starling_v2_notune}
+
+param set-default SIM_GZ_EN 1
+
+# Back to the drone's values where SITL or rc.mc_defaults differ
+param set-default COM_LOW_BAT_ACT 0
+param set-default RTL_DESCEND_ALT 30
+param set-default EKF2_RNG_FOG 3
+param set-default IMU_GYRO_FFT_EN 0
+param set-default MC_AT_EN 0
+
+. ${R}etc/init.d-posix/rc.starling_v2
+
+# ModalAI's vio_gps_baro.params, without the vision part
+param set-default SENS_EN_MAGSIM 1
+param set-default SYS_HAS_GPS 1
+param set-default SYS_HAS_MAG 1
+param set-default EKF2_HGT_REF 0
+param set-default EKF2_GPS_CTRL 7
+param set-default EKF2_MAG_TYPE 0
+param set-default EKF2_EV_CTRL 0
