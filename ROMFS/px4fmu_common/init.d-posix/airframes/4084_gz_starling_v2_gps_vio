@@ -4,7 +4,7 @@
 #
 # @type Quadrotor
 #
-# As 4080 plus VIO: ModalAI's vio_gps_baro.params, but EKF2_EV_CTRL 7, EKF2_EV_QMIN 16 and no rangefinder
+# As 4080 plus VIO: ModalAI's vio_gps_baro.params, but EKF2_EV_CTRL 7, EKF2_EV_QMIN 16, SENS_BAR_AUTOCAL 0 and no rangefinder
 
 . ${R}etc/init.d/rc.mc_defaults
 
@@ -32,3 +32,5 @@ param set-default EKF2_MAG_TYPE 0
 # ModalAI: 15. Then PX4 turns to VIO's own heading when GPS is lost, and flies metres away (doc/bug_record.md 1.56)
 param set-default EKF2_EV_CTRL 7
 param set-default EKF2_EV_QMIN 16
+# Else the local height jumps when PX4 fits the barometer to GPS (doc/bug_record.md 1.66)
+param set-default SENS_BAR_AUTOCAL 0
